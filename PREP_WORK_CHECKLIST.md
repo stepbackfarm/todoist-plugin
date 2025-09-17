@@ -16,8 +16,10 @@ This document tracks the necessary setup tasks to complete before starting devel
 - [ ] **Set up Billing**: Ensure billing is enabled for your GCP project (free tier is available for many services, but billing needs to be active).
 
 ## 2. Vercel Setup
-- [ ] **Create Vercel Account**: Sign up for a Vercel account.
+- [x] **Create Vercel Account**: Sign up for a Vercel account.
 - [ ] **Connect Git Repository**: Integrate your GitHub repository with Vercel for automatic deployments.
+  - ⏸️ **Deferred**: Will connect after frontend implementation (Phase 1)
+  - 📝 **Note**: Use "Other" framework preset when connecting later
 
 ## 3. Local Development Environment Setup
 - [x] **Install .NET SDK**: Ensure you have the latest .NET SDK installed (e.g., .NET 6 or newer).
