@@ -32,8 +32,20 @@ namespace ProductiveLifeManager.Core
         public async Task UpdateTaskAsync(JsonElement task, Modification modification)
         {
             var taskId = task.GetProperty("id").GetString();
-            // TODO: Implement the actual update logic
-            // await _todoistClient.UpdateTaskAsync(taskId, modification);
+
+            // TODO: This is a temporary solution. The mapping from Modification
+            // to the Todoist API request body should be handled in a more robust way.
+            object? apiModification = null;
+            if (modification.Type == "set_content")
+            {
+                apiModification = new { content = modification.Value };
+            }
+            // Add other modification types here...
+
+            if (apiModification != null && taskId != null)
+            {
+                await _todoistClient.UpdateTaskAsync(taskId, apiModification);
+            }
         }
     }
 }

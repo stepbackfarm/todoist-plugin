@@ -23,10 +23,20 @@ namespace ProductiveLifeManager.Core
             var filteredTasks = new List<JsonElement>();
             foreach (var task in tasks.RootElement.EnumerateArray())
             {
-                // TODO: Implement more robust filtering
-                if (task.GetProperty("labels").EnumerateArray().Any(l => l.GetString() == filter.Value))
+                switch (filter.Type)
                 {
-                    filteredTasks.Add(task);
+                    case "tag":
+                        if (task.GetProperty("labels").EnumerateArray().Any(l => l.GetString() == filter.Value))
+                        {
+                            filteredTasks.Add(task);
+                        }
+                        break;
+                    case "project":
+                        if (task.GetProperty("project_id").GetString() == filter.Value)
+                        {
+                            filteredTasks.Add(task);
+                        }
+                        break;
                 }
             }
             return filteredTasks;

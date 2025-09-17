@@ -120,3 +120,14 @@
 /home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/obj/Debug/net8.0/ProductiveLifeManager.Core.Tests.pdb
 /home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/obj/Debug/net8.0/ProductiveLifeManager.Core.Tests.genruntimeconfig.cache
 /home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/obj/Debug/net8.0/ref/ProductiveLifeManager.Core.Tests.dll
+/home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/bin/Debug/net8.0/Microsoft.Extensions.Configuration.dll
+/home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
+/home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Binder.dll
+/home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.dll
+/home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.Abstractions.dll
+/home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/bin/Debug/net8.0/Microsoft.Extensions.Http.dll
+/home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/bin/Debug/net8.0/Microsoft.Extensions.Options.ConfigurationExtensions.dll
+/home/david/Projects/todoist-plugin/test/ProductiveLifeManager.Core.Tests/bin/Debug/net8.0/Microsoft.Extensions.Primitives.dll

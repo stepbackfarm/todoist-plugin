@@ -1,5 +1,10 @@
+using Google.Cloud.Firestore;
 using Google.Cloud.Functions.Framework;
 using Microsoft.Extensions.Logging;
+using ProductiveLifeManager.Core;
+using ProductiveLifeManager.Core.Clients;
+using ProductiveLifeManager.Core.Models;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace ProductiveLifeManager.Functions
@@ -11,40 +16,67 @@ namespace ProductiveLifeManager.Functions
     public class SchedulerHandler : ICloudEventFunction
     {
         private readonly ILogger<SchedulerHandler> _logger;
+        private readonly FirestoreDb _firestoreDb;
+        private readonly SecretManagerService _secretManagerService;
+        private readonly GeocodeClient _geocodeClient;
+        private readonly OpenWeatherMapClient _openWeatherMapClient;
+        private readonly TaskFilterService _taskFilterService;
+        private readonly TaskUpdateService _taskUpdateService;
+        private readonly RuleEngine _ruleEngine;
 
-        /// <summary>
-        /// Initializes a new instance of the SchedulerHandler.
-        /// </summary>
-        /// <param name="logger">The logger for recording function execution information.</param>
-        public SchedulerHandler(ILogger<SchedulerHandler> logger)
+        public SchedulerHandler(
+            ILogger<SchedulerHandler> logger,
+            FirestoreDb firestoreDb,
+            SecretManagerService secretManagerService,
+            GeocodeClient geocodeClient,
+            OpenWeatherMapClient openWeatherMapClient,
+            TaskFilterService taskFilterService,
+            TaskUpdateService taskUpdateService,
+            RuleEngine ruleEngine)
         {
             _logger = logger;
+            _firestoreDb = firestoreDb;
+            _secretManagerService = secretManagerService;
+            _geocodeClient = geocodeClient;
+            _openWeatherMapClient = openWeatherMapClient;
+            _taskFilterService = taskFilterService;
+            _taskUpdateService = taskUpdateService;
+            _ruleEngine = ruleEngine;
         }
 
-        /// <summary>
-        /// Handles scheduled execution triggered by Google Cloud Scheduler.
-        /// Processes all active users and their weather automation rules.
-        /// </summary>
-        /// <param name="cloudEvent">The cloud event containing scheduler trigger information.</param>
-        /// <param name="cancellationToken">A cancellation token for handling request cancellation.</param>
-        /// <returns>A task representing the asynchronous operation.</returns>
-        /// <remarks>Currently a placeholder. TODO: Implement the full 7-step processing pipeline.</remarks>
-        public Task HandleAsync(CloudNative.CloudEvents.CloudEvent cloudEvent, System.Threading.CancellationToken cancellationToken)
+        public async Task HandleAsync(CloudNative.CloudEvents.CloudEvent cloudEvent, System.Threading.CancellationToken cancellationToken)
         {
             _logger.LogInformation("Scheduler function triggered.");
 
-            // TODO: Implement the main processing logic:
-            // 1. Fetch all active users.
-            // 2. For each user:
-            //    a. Fetch their rules.
-            //    b. Fetch their Todoist API token from Secret Manager.
-            //    c. Fetch weather data.
-            //    d. Evaluate rules against weather data.
-            //    e. Fetch Todoist tasks.
-            //    f. Filter tasks based on rules.
-            //    g. Update tasks.
+            var usersSnapshot = await _firestoreDb.Collection("users").GetSnapshotAsync();
+            foreach (var userDoc in usersSnapshot.Documents)
+            {
+                var user = userDoc.ConvertTo<User>();
+                _logger.LogInformation($"Processing user {user.Id}");
 
-            return Task.CompletedTask;
+                var rulesSnapshot = await _firestoreDb.Collection("rules").WhereEqualTo("UserId", user.Id).GetSnapshotAsync();
+                foreach (var ruleDoc in rulesSnapshot.Documents)
+                {
+                    var rule = ruleDoc.ConvertTo<WeatherRule>();
+                    if (!rule.IsEnabled) continue;
+
+                    var apiToken = await _secretManagerService.GetSecretVersionAsync($"todoist-token-{user.Id}");
+                    var todoistClient = new TodoistClient(new System.Net.Http.HttpClient(), apiToken);
+
+                    var (latitude, longitude) = await _geocodeClient.GetCoordinatesAsync(rule.Location);
+                    var weatherData = await _openWeatherMapClient.GetWeatherDataAsync(latitude, longitude);
+
+                    if (_ruleEngine.Evaluate(rule, weatherData))
+                    {
+                        var tasks = await todoistClient.GetTasksAsync();
+                        var filteredTasks = _taskFilterService.FilterTasks(tasks, rule.Action.TaskFilter);
+                        foreach (var task in filteredTasks)
+                        {
+                            await _taskUpdateService.UpdateTaskAsync(task, rule.Action.Modification);
+                        }
+                    }
+                }
+            }
         }
     }
 }

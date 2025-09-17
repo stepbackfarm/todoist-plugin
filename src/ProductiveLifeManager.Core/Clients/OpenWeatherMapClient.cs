@@ -33,21 +33,27 @@ namespace ProductiveLifeManager.Core.Clients
         /// <remarks>Currently returns mock data. TODO: Implement actual API call to OpenWeatherMap One Call API 3.0.</remarks>
         public async Task<JsonDocument> GetWeatherDataAsync(double latitude, double longitude)
         {
-            // TODO: Implement the actual API call.
-            // For now, return a sample JSON response.
-            var sampleResponse = @"
-            {
-                ""daily"": [
-                    {
-                        ""temp"": { ""max"": 75 },
-                        ""pop"": 0.1,
-                        ""wind_speed"": 5,
-                        ""weather"": [{""main"": ""Clear""}]
-                    }
-                ]
-            }";
+            var requestUri = $"https://api.openweathermap.org/data/3.0/onecall?lat={latitude}&lon={longitude}&exclude=minutely,hourly,alerts&appid={_apiKey}&units=imperial";
 
-            return JsonDocument.Parse(sampleResponse);
+            try
+            {
+                var response = await _httpClient.GetAsync(requestUri);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    var content = await response.Content.ReadAsStringAsync();
+                    return JsonDocument.Parse(content);
+                }
+                else
+                {
+                    var errorContent = await response.Content.ReadAsStringAsync();
+                    throw new ApiException($"OpenWeatherMap API request failed with status code {response.StatusCode}.", response.StatusCode, errorContent, null);
+                }
+            }
+            catch (HttpRequestException ex)
+            {
+                throw new ApiException("An error occurred while calling the OpenWeatherMap API.", System.Net.HttpStatusCode.InternalServerError, null, ex);
+            }
         }
     }
 }
