@@ -27,22 +27,22 @@ This phase focuses on establishing the core infrastructure and foundational elem
     *   **Task:** Evaluate AWS, Google Cloud, and Vercel for suitability based on cost, scalability, developer experience, and existing team expertise.
     *   **Output:** `PLATFORM_DECISION.md` documenting the chosen platform and reasoning.
 2.  **Infrastructure as Code (IaC) Baseline:**
-    *   **Task:** Using a suitable IaC tool (e.g., AWS SAM/CDK, Serverless Framework, Terraform), provision:
+    *   **Task:** Using a suitable IaC tool (e.g., Google Cloud Deployment Manager, Serverless Framework, Terraform), provision on GCP (for backend):
+        *   Cloud Functions/Cloud Run (for serverless compute).
         *   API Gateway (for HTTP endpoints).
-        *   Lambda/Cloud Functions (for serverless compute).
-        *   EventBridge/Cloud Scheduler (for scheduled invocations).
-        *   DynamoDB/Firestore/Postgres (for data storage).
-        *   Secrets Manager/KMS (for API tokens and sensitive data).
-        *   S3/CloudFront (for static web app hosting).
+        *   Cloud Scheduler (for scheduled invocations).
+        *   Firestore (for data storage).
+        *   Secret Manager (for API tokens and sensitive data).
+            *   For static web app hosting (frontend): Vercel will be used, with CI/CD integrated via GitHub Actions.
     *   **Output:** IaC configuration files (e.g., `template.yaml`, `main.tf`, `serverless.yml`).
-3.  **Python Service Skeleton:**
-    *   **Task:** Initialize a Python project with:
-        *   `poetry` for dependency management.
-        *   `ruff` for linting.
-        *   `mypy` for static type checking.
-        *   `pytest` for testing.
+3.  **C# Service Skeleton:**
+    *   **Task:** Initialize a C# project with:
+        *   `.NET CLI` for dependency management and project creation.
+        *   Configured for Google Cloud Functions or Cloud Run.
+        *   Integrated linting/analysis via `.editorconfig` and IDE features.
+        *   `xUnit` or `NUnit` for testing.
         *   Basic directory structure for handlers, clients, models.
-    *   **Output:** `pyproject.toml`, initial `src/` directory, basic tests.
+    *   **Output:** `.csproj` file(s), initial `src/` directory, basic tests.
 4.  **CI/CD Pipeline with GitHub Actions:**
     *   **Task:** Configure GitHub Actions workflows for:
         *   Linting and type checking on pull requests.
@@ -67,7 +67,7 @@ This phase focuses on establishing the core infrastructure and foundational elem
 
 ## Phase 1a: Core Weather Service Backend
 
-This phase builds the "headless" backend logic for the weather-based task modifications.
+This phase builds the "headless" backend logic for the weather-based task modifications, implemented in C#/.NET.
 
 **Objectives:**
 - Implement Todoist OAuth2 for user authentication and secure token storage.
@@ -100,36 +100,36 @@ This phase builds the "headless" backend logic for the weather-based task modifi
         *   Implement a client to convert user-provided zip codes to latitude/longitude (e.g., using a free geocoding API or a pre-seeded database for MVP).
         *   Integrate with OpenWeatherMap One Call API 3.0 to fetch current and forecast weather data.
         *   Handle API key management and error cases.
-    *   **Output:** `geocode_client.py`, `openweathermap_client.py`.
+    *   **Output:** `GeocodeClient.cs`, `OpenWeatherMapClient.cs`.
 4.  **Rule Schema and Validation:**
-    *   **Task:** Formalize the `WeatherRule` JSON schema using a library like Pydantic or equivalent. Implement robust validation for triggers (metrics, operators, values, units) and actions (task filters, modifications).
-    *   **Output:** `models/rule_schemas.py`.
+    *   **Task:** Formalize the `WeatherRule` JSON schema, possibly using a library like `System.Text.Json` with data annotations for validation. Implement robust validation for triggers and actions.
+    *   **Output:** `Models/RuleSchemas.cs`.
 5.  **Rule Engine:**
     *   **Task:** Develop the core logic to evaluate weather conditions against a `WeatherRule`:
         *   Support `AND`/`OR` logical operators for conditions.
         *   Map rule `metric` fields (e.g., `temperature`, `precipitation_probability`) to OpenWeatherMap response fields.
         *   Handle unit conversions (e.g., Celsius to Fahrenheit, % to fraction).
         *   Implement comparison operators (`gt`, `lt`, `eq`, `contains`, etc.).
-    *   **Output:** `rule_engine.py`.
+    *   **Output:** `RuleEngine.cs`.
 6.  **Todoist Task Fetching and Filtering:**
     *   **Task:**
         *   Implement a Todoist API client to fetch all active tasks for a user.
         *   Develop in-memory filtering logic based on `taskFilter` (e.g., filtering by labels, project ID, priority).
-    *   **Output:** `todoist_client.py`, `task_filter_service.py`.
+    *   **Output:** `TodoistClient.cs`, `TaskFilterService.cs`.
 7.  **Todoist Task Updater:**
     *   **Task:**
         *   Implement logic to update Todoist tasks based on `action.modification`.
         *   Support `set_priority`, `reschedule` (e.g., "tomorrow", "in 3 days"), `add_label`, `remove_label`.
         *   Implement idempotency to prevent redundant updates.
         *   Add basic audit logging for task modifications.
-    *   **Output:** `task_업데이트_service.py`.
+    *   **Output:** `TaskUpdateService.cs`.
 8.  **Scheduled Runner:**
     *   **Task:**
         *   Develop a serverless function that is invoked by the scheduler (EventBridge/Cloud Scheduler).
         *   This function will fetch all active users, retrieve their rules, and execute the weather rule processing flow.
         *   Implement per-user timezone handling to run rules aligned with their local morning.
         *   Consider a run-window to prevent all users running at the exact same time.
-    *   **Output:** `scheduler_handler.py`.
+    *   **Output:** `SchedulerHandler.cs`.
 9.  **Rate Limiting, Retries, and Backoff:**
     *   **Task:** Implement robust error handling for external API calls (Todoist, OpenWeatherMap) including:
         *   Exponential backoff for transient errors.
@@ -140,7 +140,7 @@ This phase builds the "headless" backend logic for the weather-based task modifi
     *   **Task:**
         *   Implement a detailed audit log (`AuditEntry` data model) for all rule evaluations and task modifications.
         *   Add a dry-run feature to rule execution, allowing users to see what changes *would* be made without actually committing them to Todoist.
-    *   **Output:** `audit_service.py`, `dry_run_flag` in rule execution.
+    *   **Output:** `AuditService.cs`, `dryRunFlag` in rule execution.
 11. **Comprehensive Testing Strategy:**
     *   **Task:** Develop and implement a testing suite:
         *   **Unit Tests:** For rule engine logic, client parsing, data models.
@@ -166,7 +166,8 @@ This phase creates a simple frontend for users to manage their rules.
 **Detailed Tasks:**
 
 1.  **HTML/CSS/JS Static Web App:**
-    *   **Task:** Create a basic single-page application using vanilla HTML, CSS, and JavaScript.
+    *   **Platform:** Vercel (recommended for superior developer experience and static site hosting).
+*   **Technologies:** Vanilla HTML, CSS, JavaScript.
         *   **Authentication Flow:** Guide users through Todoist OAuth2.
         *   **Rule Editor:** A form-based interface to create, edit, enable/disable, and delete `WeatherRule`s.
         *   **User Preferences:** Basic settings (e.g., timezone, default location).
@@ -194,12 +195,12 @@ This phase outlines the next major feature, focusing on mobile interactivity.
     *   **Output:** Android Studio project, `mobile/android/`.
 2.  **New Data Model: `IdleTimeRule`:**
     *   **Task:** Define the `IdleTimeRule` schema and extend the backend CRUD to support its management.
-    *   **Output:** `models/idle_time_rule.py`, updated database schema.
+    *   **Output:** `Models/IdleTimeRule.cs`, updated database schema.
 3.  **New API Endpoint: `POST /suggest-task`:**
     *   **Task:**
         *   Implement a new backend endpoint.
         *   Logic: verify user, check suggestion frequency, fetch `IdleTimeRule`, filter Todoist tasks, select a task (e.g., highest priority short task), return suggestion to mobile app.
-    *   **Output:** `suggest_task_handler.py`.
+    *   **Output:** `SuggestTaskHandler.cs`.
 4.  **Suggestion State Tracking & Notification UX:**
     *   **Task:** Implement logic to track when suggestions were last made (`suggestionControl` in `IdleTimeRule`) and design the mobile notification experience.
     *   **Output:** Updated `IdleTimeRule` logic, mobile app notification code.
