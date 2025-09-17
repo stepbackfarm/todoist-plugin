@@ -1,0 +1,16 @@
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/obj/Debug/net8.0/ProductiveLifeManager.Functions.csproj.AssemblyReference.cache
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/obj/Debug/net8.0/ProductiveLifeManager.Functions.GeneratedMSBuildEditorConfig.editorconfig
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/obj/Debug/net8.0/ProductiveLifeManager.Functions.AssemblyInfoInputs.cache
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/obj/Debug/net8.0/ProductiveLifeManager.Functions.AssemblyInfo.cs
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/obj/Debug/net8.0/ProductiveLifeManager.Functions.csproj.CoreCompileInputs.cache
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/obj/Debug/net8.0/ProductiveLifeManager.Functions.sourcelink.json
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/bin/Debug/net8.0/ProductiveLifeManager.Functions.deps.json
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/bin/Debug/net8.0/ProductiveLifeManager.Functions.dll
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/bin/Debug/net8.0/ProductiveLifeManager.Functions.pdb
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/bin/Debug/net8.0/ProductiveLifeManager.Core.dll
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/bin/Debug/net8.0/ProductiveLifeManager.Core.pdb
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/obj/Debug/net8.0/Producti.23C8C3BC.Up2Date
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/obj/Debug/net8.0/ProductiveLifeManager.Functions.dll
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/obj/Debug/net8.0/refint/ProductiveLifeManager.Functions.dll
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/obj/Debug/net8.0/ProductiveLifeManager.Functions.pdb
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Functions/obj/Debug/net8.0/ref/ProductiveLifeManager.Functions.dll

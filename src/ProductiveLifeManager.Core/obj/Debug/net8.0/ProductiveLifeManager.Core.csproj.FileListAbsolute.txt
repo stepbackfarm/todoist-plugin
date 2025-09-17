@@ -1,0 +1,12 @@
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/bin/Debug/net8.0/ProductiveLifeManager.Core.deps.json
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/bin/Debug/net8.0/ProductiveLifeManager.Core.dll
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/bin/Debug/net8.0/ProductiveLifeManager.Core.pdb
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/obj/Debug/net8.0/ProductiveLifeManager.Core.GeneratedMSBuildEditorConfig.editorconfig
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/obj/Debug/net8.0/ProductiveLifeManager.Core.AssemblyInfoInputs.cache
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/obj/Debug/net8.0/ProductiveLifeManager.Core.AssemblyInfo.cs
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/obj/Debug/net8.0/ProductiveLifeManager.Core.csproj.CoreCompileInputs.cache
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/obj/Debug/net8.0/ProductiveLifeManager.Core.sourcelink.json
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/obj/Debug/net8.0/ProductiveLifeManager.Core.dll
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/obj/Debug/net8.0/refint/ProductiveLifeManager.Core.dll
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/obj/Debug/net8.0/ProductiveLifeManager.Core.pdb
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/obj/Debug/net8.0/ref/ProductiveLifeManager.Core.dll
