@@ -8,15 +8,29 @@ using System.Threading.Tasks;
 
 namespace ProductiveLifeManager.Functions
 {
+    /// <summary>
+    /// Google Cloud Function for managing weather automation rules.
+    /// Provides CRUD operations for user-defined rules via HTTP endpoints.
+    /// </summary>
     public class RulesFunction : IHttpFunction
     {
         private readonly ILogger<RulesFunction> _logger;
 
+        /// <summary>
+        /// Initializes a new instance of the RulesFunction.
+        /// </summary>
+        /// <param name="logger">The logger for recording function execution information.</param>
         public RulesFunction(ILogger<RulesFunction> logger)
         {
             _logger = logger;
         }
 
+        /// <summary>
+        /// Handles HTTP requests for rule management operations.
+        /// Supports GET (retrieve rules), POST (create rules), PUT (update rules), and DELETE (remove rules).
+        /// </summary>
+        /// <param name="context">The HTTP context containing request and response information.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task HandleAsync(HttpContext context)
         {
             _logger.LogInformation("Rules function invoked.");

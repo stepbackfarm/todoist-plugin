@@ -10,3 +10,4 @@
 /home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/obj/Debug/net8.0/refint/ProductiveLifeManager.Core.dll
 /home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/obj/Debug/net8.0/ProductiveLifeManager.Core.pdb
 /home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/obj/Debug/net8.0/ref/ProductiveLifeManager.Core.dll
+/home/david/Projects/todoist-plugin/src/ProductiveLifeManager.Core/obj/Debug/net8.0/ProductiveLifeManager.Core.csproj.AssemblyReference.cache

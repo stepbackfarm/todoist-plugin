@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProductiveLifeManager.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4b8fd46f1adafd15de8df3d5bcf0565088240225")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f19622e3731ae870ca84724ccfade4d54e85cdbe")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProductiveLifeManager.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProductiveLifeManager.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

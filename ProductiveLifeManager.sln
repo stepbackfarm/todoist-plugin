@@ -9,6 +9,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProductiveLifeManager.Core"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProductiveLifeManager.Functions", "src\ProductiveLifeManager.Functions\ProductiveLifeManager.Functions.csproj", "{199E9B0D-041F-4F97-B890-07F4EE39CB0B}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{2C508945-5CCD-48EC-8C69-6786D4A1C434}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProductiveLifeManager.Core.Tests", "test\ProductiveLifeManager.Core.Tests\ProductiveLifeManager.Core.Tests.csproj", "{4AAA383D-C1AF-410A-B43D-F3FA2AF00FFD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -26,9 +30,14 @@ Global
 		{199E9B0D-041F-4F97-B890-07F4EE39CB0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{199E9B0D-041F-4F97-B890-07F4EE39CB0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{199E9B0D-041F-4F97-B890-07F4EE39CB0B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4AAA383D-C1AF-410A-B43D-F3FA2AF00FFD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4AAA383D-C1AF-410A-B43D-F3FA2AF00FFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4AAA383D-C1AF-410A-B43D-F3FA2AF00FFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4AAA383D-C1AF-410A-B43D-F3FA2AF00FFD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{384FABAB-0C5A-4B4A-BA11-01B786E2837B} = {0D95A93E-1B38-4A4F-9FDC-AC5C7D1ECA64}
 		{199E9B0D-041F-4F97-B890-07F4EE39CB0B} = {0D95A93E-1B38-4A4F-9FDC-AC5C7D1ECA64}
+		{4AAA383D-C1AF-410A-B43D-F3FA2AF00FFD} = {2C508945-5CCD-48EC-8C69-6786D4A1C434}
 	EndGlobalSection
 EndGlobal
