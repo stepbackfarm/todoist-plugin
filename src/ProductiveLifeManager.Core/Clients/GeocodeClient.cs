@@ -44,18 +44,18 @@ namespace ProductiveLifeManager.Core.Clients
                         }
                     }
                     // If parsing fails or properties are not found, throw an exception.
-                    throw new ApiException("Failed to parse coordinates from geocoding response.", response.StatusCode, content, null);
+                    throw new ApiException(response.StatusCode, content, "Failed to parse coordinates from geocoding response.", null);
                 }
                 else
                 {
                     var errorContent = await response.Content.ReadAsStringAsync();
-                    throw new ApiException($"Geocoding API request failed with status code {response.StatusCode}.", response.StatusCode, errorContent, null);
+                    throw new ApiException(response.StatusCode, errorContent, $"Geocoding API request failed with status code {response.StatusCode}.");
                 }
             }
             catch (HttpRequestException ex)
             {
                 // Wrap lower-level exception in our custom exception
-                throw new ApiException("An error occurred while calling the geocoding API.", System.Net.HttpStatusCode.InternalServerError, null, ex);
+                throw new ApiException(System.Net.HttpStatusCode.InternalServerError, null, "An error occurred while calling the geocoding API.", ex);
             }
         }
     }
